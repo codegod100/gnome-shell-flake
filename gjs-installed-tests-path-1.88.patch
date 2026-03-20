@@ -1,0 +1,71 @@
+diff --git a/installed-tests/js/meson.build b/installed-tests/js/meson.build
+index 47b17cbc..ab0b2e6a 100644
+--- a/installed-tests/js/meson.build
++++ b/installed-tests/js/meson.build
+@@ -10,7 +10,7 @@ jsunit_resources_files = gnome.compile_resources('jsunit-resources',
+ minijasmine = executable('minijasmine', '../minijasmine.cpp',
+     jsunit_resources_files, dependencies: libgjs_dep,
+     cpp_args: [
+-        '-DINSTTESTDIR="@0@"'.format(prefix / installed_tests_execdir),
++        '-DINSTTESTDIR="@0@"'.format(installed_tests_execdir),
+     ],
+     include_directories: top_include,
+     install: get_option('installed_tests'), install_dir: installed_tests_execdir)
+@@ -76,7 +76,7 @@ foreach test : jasmine_tests
+ 
+     test_description_subst = {
+         'name': 'test@0@.js'.format(test),
+-        'installed_tests_execdir': prefix / installed_tests_execdir,
++        'installed_tests_execdir': installed_tests_execdir,
+     }
+     configure_file(configuration: test_description_subst,
+         input: '../minijasmine.test.in',
+@@ -109,7 +109,7 @@ if not get_option('skip_dbus_tests')
+ 
+ dbus_test_description_subst = {
+     'name': 'testGDBus.js',
+-    'installed_tests_execdir': prefix / installed_tests_execdir,
++    'installed_tests_execdir': installed_tests_execdir,
+ }
+ configure_file(
+     configuration: dbus_test_description_subst,
+@@ -147,7 +147,7 @@ foreach test : legacy_importer_tests
+ 
+     esm_test_description_subst = {
+         'name': 'test@0@.js'.format(test),
+-        'installed_tests_execdir': prefix / installed_tests_execdir,
++        'installed_tests_execdir': installed_tests_execdir,
+     }
+     configure_file(configuration: esm_test_description_subst,
+         input: '../minijasmine-legacy-importer.test.in',
+diff --git a/installed-tests/meson.build b/installed-tests/meson.build
+index d49a26f8..8a2d8d59 100644
+--- a/installed-tests/meson.build
++++ b/installed-tests/meson.build
+@@ -31,7 +31,7 @@ foreach test : simple_tests
+ 
+     test_description_subst = {
+         'name': 'test@0@.sh'.format(test),
+-        'installed_tests_execdir': prefix / installed_tests_execdir,
++        'installed_tests_execdir': installed_tests_execdir,
+     }
+     configure_file(configuration: test_description_subst,
+         input: 'script.test.in', output: 'test@0@.sh.test'.format(test),
+@@ -76,7 +76,7 @@ foreach test : debugger_command_tests
+ 
+     test_description_subst = {
+         'name': '@0@.debugger'.format(test),
+-        'installed_tests_execdir': prefix / installed_tests_execdir,
++        'installed_tests_execdir': installed_tests_execdir,
+     }
+     configure_file(configuration: test_description_subst,
+         input: 'debugger.test.in',
+@@ -120,7 +120,7 @@ foreach test : debugger_tests
+ 
+     test_description_subst = {
+         'name': '@0@.debugger'.format(filename),
+-        'installed_tests_execdir': prefix / installed_tests_execdir,
++        'installed_tests_execdir': installed_tests_execdir,
+     }
+     configure_file(configuration: test_description_subst,
+         input: 'debugger.test.in',

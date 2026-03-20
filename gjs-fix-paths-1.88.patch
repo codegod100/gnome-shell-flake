@@ -1,0 +1,14 @@
+diff --git a/installed-tests/debugger-test.sh b/installed-tests/debugger-test.sh
+index 4a4e2ab8..0a7ee47b 100755
+--- a/installed-tests/debugger-test.sh
++++ b/installed-tests/debugger-test.sh
+@@ -6,7 +6,7 @@ stringContain() { case $2 in *$1* ) return 0;; *) return 1;; esac ;}
+ if test "$GJS_USE_UNINSTALLED_FILES" = "1"; then
+     gjs="$TOP_BUILDDIR/gjs-console"
+ else
+-    gjs="gjs-console"
++    gjs="@gjsConsole@"
+ fi
+ 
+ echo 1..1
+

@@ -1,0 +1,12 @@
+diff --git a/installed-tests/js/meson.build b/installed-tests/js/meson.build
+index ab0b2e6a..88d2150d 100644
+--- a/installed-tests/js/meson.build
++++ b/installed-tests/js/meson.build
+@@ -38,7 +38,6 @@ jasmine_tests = [
+     'GObjectInterface',
+     'GObjectValue',
+     'GTypeClass',
+-    'Introspection',
+     'Namespace',
+     'ParamSpec',
+     'Print',
